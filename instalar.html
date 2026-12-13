@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar a Calculadora IRRF</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e3b36">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--v:#0e3b36;--v2:#2a9d8f;--cl:#e8f5f2;--ink:#14201e;--mut:#4d5f5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:var(--v);color:#fff;padding:40px 20px 44px}
+.w{max-width:880px;margin:0 auto}
+header .w{display:flex;gap:24px;align-items:center}
+header img{width:96px;height:96px;border-radius:20px;flex:none}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 8px}
+header p{margin:0;color:#cfe9e3;max-width:60ch}
+main{padding:28px 20px 48px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin:8px 0 28px}
+.c{border:2px solid var(--cl);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.c.p{border-color:var(--v2);background:var(--cl)}
+h2{font-size:21px;margin:0}
+.c p{margin:0;color:var(--mut);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--v);color:#fff;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;margin-top:auto}
+.btn.s{background:#fff;color:var(--v);border:2px solid var(--v)}
+.btn:focus-visible{outline:3px solid var(--v2);outline-offset:3px}
+ol{padding-left:22px;margin:6px 0 0}li{margin:6px 0}
+.n{background:#f6f8f7;border-radius:12px;padding:14px 16px;font-size:15px;color:var(--mut)}
+#ok{display:none;color:var(--v);font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="icon-192.png" alt=""><div>
+<h1>Instalar a Calculadora IRRF</h1>
+<p>Confere o imposto de renda e a contribuição previdenciária com as regras do RPPS de Planaltina-GO, mês a mês, e gera os documentos para assinar.</p>
+</div></div></header>
+<main><div class="w">
+<div class="op">
+  <div class="c p">
+    <h2>Instalar no computador</h2>
+    <p>Vira um programa com ícone próprio na área de trabalho e no menu Iniciar. Abre sem internet e se atualiza sozinho quando há internet.</p>
+    <button class="btn" id="inst" type="button">Instalar agora</button>
+    <p id="ok">Pronto: a calculadora foi instalada.</p>
+    <div id="manual" hidden>
+      <p><b>Se o botão não funcionar</b>, use o navegador Edge ou Chrome:</p>
+      <ol>
+        <li>Abra o endereço <b>da calculadora</b> (botão “Usar no navegador”).</li>
+        <li>Na barra de endereço, clique no ícone de instalar (um monitor com uma seta). Ou abra o menu <b>⋯</b>, vá em <b>Aplicativos</b> e escolha <b>Instalar este site como aplicativo</b>.</li>
+        <li>Confirme em <b>Instalar</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="c">
+    <h2>Usar no navegador</h2>
+    <p>Abre direto, sem instalar nada. Bom para usar de vez em quando ou em outro computador.</p>
+    <a class="btn s" href="./">Abrir a calculadora</a>
+  </div>
+  <div class="c">
+    <h2>Baixar o arquivo</h2>
+    <p>Um arquivo único (cerca de 8 MB) que abre no navegador com dois cliques, mesmo sem internet. Pode ficar num pendrive.</p>
+    <a class="btn s" href="index.html" download="Calculadora IRRF.html">Baixar a calculadora</a>
+  </div>
+</div>
+<p class="n">Os documentos anexados (decretos, contracheques, fichas) são lidos só no computador de quem usa: nada é enviado nem guardado. As leis são conferidas pela internet ao abrir e atualizadas quando mudam. Ferramenta independente, sem vínculo oficial com o PREVPLAN.</p>
+</div></main>
+<script>
+{
+  let ev = null;
+  const b = document.getElementById('inst'), man = document.getElementById('manual'), ok = document.getElementById('ok');
+  const jaInstalado = matchMedia('(display-mode: standalone)').matches;
+  if (jaInstalado) { b.hidden = true; ok.style.display = 'block'; }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; });
+  addEventListener('appinstalled', () => { b.hidden = true; man.hidden = true; ok.style.display = 'block'; });
+  b.addEventListener('click', async () => {
+    if (!ev) { man.hidden = false; return; }
+    ev.prompt();
+    const r = await ev.userChoice; ev = null;
+    if (r.outcome !== 'accepted') man.hidden = false;
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
